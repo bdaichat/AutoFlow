@@ -43,7 +43,7 @@
         "teamId": {
           "__rl": true,
           "mode": "id",
-          "value": "=fc62d6a3-eaba-430f-b451-3c3107751ba0"
+          "value": "=automation-builder-1"
         },
         "resource": "channelMessage",
         "channelId": {
@@ -219,7 +219,7 @@
         "teamId": {
           "__rl": true,
           "mode": "id",
-          "value": "=fc62d6a3-eaba-430f-b451-3c3107751ba0",
+          "value": "=automation-builder-1",
           "__regex": "^([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})"
         },
         "message": "={{ $json.html }}",
