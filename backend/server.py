@@ -676,7 +676,7 @@ def validate_filename(filename: str) -> bool:
 
 async def ai_search_workflows(query: str, max_results: int = 10) -> AISearchResponse:
     """Use Claude AI to interpret natural language queries and find workflows."""
-    if not claude_client:
+    if not EMERGENT_KEY:
         # Fallback to keyword search
         workflows, total = db.search_workflows(query=query, limit=max_results)
         return AISearchResponse(
@@ -688,8 +688,7 @@ async def ai_search_workflows(query: str, max_results: int = 10) -> AISearchResp
             total_found=total
         )
 
-    # Get sample workflows for context
-    sample_workflows, _ = db.search_workflows(limit=100)
+    # Get integrations and categories for context
     integrations = db.get_integrations()[:50]
     categories = db.get_categories()[:30]
 
@@ -703,20 +702,20 @@ When the user describes what they want to automate, you should:
 2. Extract relevant keywords for searching
 3. Explain what workflows would help them
 
-Respond in JSON format with these fields:
+IMPORTANT: Respond ONLY with valid JSON (no markdown, no code blocks) with these fields:
 - interpretation: A clear interpretation of what the user wants (1-2 sentences)
 - keywords: Array of 3-5 search keywords/terms to find relevant workflows
 - explanation: A helpful explanation of what kinds of workflows would help (2-3 sentences)"""
 
     try:
-        response = claude_client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=500,
-            system=system_prompt,
-            messages=[{"role": "user", "content": f"I want to: {query}"}]
-        )
+        # Create LlmChat instance with emergent integrations
+        llm = LlmChat(
+            api_key=EMERGENT_KEY,
+            session_id=f"ai-search-{uuid.uuid4().hex[:8]}",
+            system_message=system_prompt
+        ).with_model("anthropic", "claude-sonnet-4-20250514").with_params(max_tokens=500)
         
-        response_text = response.content[0].text
+        response_text = await llm.send_message(UserMessage(text=f"I want to: {query}"))
         
         # Parse JSON response
         try:
