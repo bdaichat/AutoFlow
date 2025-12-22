@@ -25,7 +25,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, FileResponse
 from pydantic import BaseModel, Field, field_validator
-import anthropic
+from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -48,18 +48,9 @@ app.add_middleware(
 rate_limit_storage = defaultdict(list)
 MAX_REQUESTS_PER_MINUTE = 60
 
-# Initialize Claude client
+# Initialize Claude/Emergent LLM config
 EMERGENT_KEY = os.environ.get("EMERGENT_LLM_KEY", "")
-claude_client = None
-if EMERGENT_KEY:
-    try:
-        claude_client = anthropic.Anthropic(
-            api_key=EMERGENT_KEY,
-            base_url="https://emergent.api.kindo.ai/v1"
-        )
-        print(f"Claude client initialized with Emergent key")
-    except Exception as e:
-        print(f"Failed to initialize Claude client: {e}")
+print(f"Emergent LLM key configured: {'Yes' if EMERGENT_KEY else 'No'}")
 
 # Database path
 DB_PATH = os.environ.get("WORKFLOW_DB_PATH", "/app/database/workflows.db")
