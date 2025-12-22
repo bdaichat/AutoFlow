@@ -52,10 +52,14 @@ MAX_REQUESTS_PER_MINUTE = 60
 EMERGENT_KEY = os.environ.get("EMERGENT_LLM_KEY", "")
 claude_client = None
 if EMERGENT_KEY:
-    claude_client = anthropic.Anthropic(
-        api_key=EMERGENT_KEY,
-        base_url="https://api.emergentmethods.ai/"
-    )
+    try:
+        claude_client = anthropic.Anthropic(
+            api_key=EMERGENT_KEY,
+            base_url="https://emergent.api.kindo.ai/v1"
+        )
+        print(f"Claude client initialized with Emergent key")
+    except Exception as e:
+        print(f"Failed to initialize Claude client: {e}")
 
 # Database path
 DB_PATH = os.environ.get("WORKFLOW_DB_PATH", "/app/database/workflows.db")
