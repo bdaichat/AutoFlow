@@ -618,9 +618,14 @@ function App() {
     setLoading(false);
   }, [searchQuery, filters, page]);
 
+  // Trigger workflow loading when dependencies change
   useEffect(() => {
-    loadWorkflows();
-  }, [loadWorkflows]);
+    // Using an async IIFE to handle the async call
+    const fetchWorkflows = async () => {
+      await loadWorkflows();
+    };
+    fetchWorkflows();
+  }, [searchQuery, filters.trigger, filters.complexity, filters.category, filters.integration, page]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // AI Search
   const handleAISearch = async (query) => {
