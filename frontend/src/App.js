@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   Search, Sparkles, Filter, Download, Heart, GitCompare, Moon, Sun,
-  Zap, Box, Clock, PlayCircle, ChevronDown, ChevronRight, X, Copy,
-  Check, ExternalLink, Loader2, BookOpen, Layers, ArrowRight, Star,
-  TrendingUp, Code2, Workflow, RefreshCw, Plus, FolderOpen
+  Zap, Box, Clock, PlayCircle, X, Copy,
+  Check, Loader2, BookOpen, Layers, ArrowRight,
+  TrendingUp, Code2, Workflow, RefreshCw, FolderOpen
 } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
