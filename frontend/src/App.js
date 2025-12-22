@@ -510,7 +510,7 @@ const AIResultsPanel = ({ results, onClose, onViewWorkflow }) => {
           </div>
           <div>
             <h3 className="font-semibold text-gray-900 dark:text-white">AI Analysis</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Based on: "{results.query}"</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Based on: &ldquo;{results.query}&rdquo;</p>
           </div>
         </div>
         <button onClick={onClose} className="p-1 hover:bg-white/50 rounded-lg">
