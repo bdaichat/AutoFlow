@@ -1,0 +1,6 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "cd medcards-ai && npm run build",
+  "installCommand": "cd medcards-ai && npm install",
+  "outputDirectory": "medcards-ai/.next"
+}
